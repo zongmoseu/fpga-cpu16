@@ -1,0 +1,27 @@
+Vivado Simulator 2019.2
+Time resolution is 1 ps
+ Block Memory Generator module loading initial data...
+ Block Memory Generator data initialization complete.
+Block Memory Generator module tb_demo.dut.cu.cm.inst.native_mem_module.blk_mem_gen_v8_4_4_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+ Block Memory Generator module loading initial data...
+ Block Memory Generator data initialization complete.
+Block Memory Generator module tb_demo.memory.inst.native_mem_module.blk_mem_gen_v8_4_4_inst is using a behavioral model for simulation which will not precisely model memory collision behavior.
+PASS entry=00 PC=0b IR=07 ACC=ffff MR=0000 DR=0000 clocks=10369 micro=5184 retired_excl_HALT=711 writes=204 time_ns=207460
+  M[a4]=13ba
+  M[a3]=ffff
+PASS entry=10 PC=12 IR=07 ACC=001e MR=0000 DR=0000 clocks=39 micro=19 retired_excl_HALT=2 writes=0 time_ns=208440
+PASS entry=20 PC=22 IR=07 ACC=ffe2 MR=ffff DR=0000 clocks=39 micro=19 retired_excl_HALT=2 writes=0 time_ns=209380
+PASS entry=30 PC=32 IR=07 ACC=001e MR=0000 DR=0000 clocks=39 micro=19 retired_excl_HALT=2 writes=0 time_ns=210320
+PASS entry=40 PC=42 IR=07 ACC=fffa MR=0000 DR=ffff clocks=73 micro=36 retired_excl_HALT=2 writes=0 time_ns=211940
+PASS entry=50 PC=5b IR=07 ACC=8002 MR=0000 DR=0000 clocks=163 micro=81 retired_excl_HALT=11 writes=5 time_ns=215360
+  M[d0]=00f0
+  M[d1]=00f5
+  M[d2]=8003
+  M[d3]=4001
+  M[d4]=8002
+PASS entry=60 PC=6c IR=07 ACC=600d MR=0000 DR=0000 clocks=111 micro=55 retired_excl_HALT=8 writes=0 time_ns=217840
+PASS entry=70 PC=81 IR=07 ACC=005a MR=ffff DR=0002 clocks=269 micro=134 retired_excl_HALT=16 writes=3 time_ns=223380
+  M[d5]=ffc4
+  M[d7]=005a
+DEMO_PASS examples=8 opcodes=14 mask=00007ffe
+$finish called at time : 223500 ns : File "V:/CPU16/sim/tb_demo.sv" Line 100

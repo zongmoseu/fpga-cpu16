@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CPU16 · 从单步读数理解微程序</title>
+<style>
+*{box-sizing:border-box}body{background:#f6f6f1;margin:0;color:#173748;font:16px/1.7 "Microsoft YaHei",sans-serif}main,header,footer{max-width:1010px;margin:auto;padding:0 28px}header{padding-top:38px}h1{font-size:clamp(27px,4vw,47px);margin:8px 0 10px;letter-spacing:-1px;line-height:1.3}h2{margin-top:46px;font-size:24px}h3{margin:8px 0;font-size:21px}p{margin:7px 0 14px}small,.hint{color:#506974;font-size:14px}.tag{letter-spacing:2px;color:#006b64;font-weight:700;font-size:13px}a{color:#006b64;text-underline-offset:4px}nav{display:flex;flex-wrap:wrap;gap:20px;margin-top:20px}section{background:white;padding:24px;border:1px solid #d6dfdf;border-radius:12px;margin:18px 0}button{color:inherit;background:#fff;border:1px solid #bed1d2;padding:9px 15px;border-radius:6px;font:inherit;font-weight:bold;cursor:pointer}button:focus-visible,summary:focus-visible{outline:3px solid #e8ad2b}button:disabled{opacity:.4;cursor:default}.active,button.primary{background:#05665d;color:white;border-color:#05665d}#steps{display:flex;gap:6px;flex-wrap:wrap}#steps button{flex:1 0 46px;font:600 16px Consolas,monospace;padding:12px 6px}.regs{display:grid;grid-template-columns:repeat(auto-fit,minmax(81px,1fr));gap:8px;margin:17px 0}.reg{background:#f1f5f5;padding:12px;border-radius:6px;text-align:center}.reg span{display:block;font:600 24px/1.3 Consolas,monospace}.reg.moved{background:#d9f1e9;color:#004e49;border-bottom:3px solid #08776a}.action{font:600 17px/1.6 Consolas,"Microsoft YaHei",monospace;color:#05665d}.navrow{display:flex;align-items:center;justify-content:space-between;gap:8px}.text{min-height:146px}.wrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:15px;white-space:nowrap;background:#fff}td,th{padding:9px 13px;text-align:left;border-bottom:1px solid #dce5e6}th{background:#1b4053;color:#fff}code,pre,kbd{font:600 15px/1.6 Consolas,monospace}kbd,code{background:#e4ebec;padding:2px 5px;border-radius:4px}details{background:white;border-bottom:1px solid #d6dfdf;padding:15px 19px}summary{cursor:pointer;font-weight:bold}details p{margin-bottom:4px}footer{padding-top:30px;padding-bottom:55px}pre{background:#193849;color:white;padding:16px;overflow:auto;border-radius:6px}ol{padding-left:24px}li{margin:10px 0} @media(max-width:600px){main,header,footer{padding-left:15px;padding-right:15px}section{padding:15px}.text{min-height:0}#steps button{flex:0 0 40px}.regs{grid-template-columns:repeat(4,1fr)}.reg span{font-size:20px}.reg{padding:6px}} @media print{body{background:white;font-size:10pt}nav,button,#steps,.navrow{display:none}details,section,tr{break-inside:avoid}details>p{display:block!important}h2{break-after:avoid}th{background:#fff;color:#173748}}
+</style>
+<header><div class="tag">东南大学　/　计算机组成与结构　　CPU16</div><h1>一条 LOAD，八次微操作</h1>
+<p>先看懂 02A2 如何把 100 送进 ACC，再动手改一道题。以下状态来自你们开发板的 COM4 实测记录，可离线翻看，无需连接硬件。</p>
+<nav><a href="#step">单步读数</a><a href="#board">现场演示</a><a href="#edit">换题练习</a><a href="#read">读源码</a><a href="#quiz">自测</a></nav></header>
+<main><h2 id="step">01　从 PC=02 开始</h2>
+<section><div id="steps"></div><div class="regs" id="regs"></div><div class="text" aria-live="polite"><h3 id="heading"></h3><div id="act" class="action"></div><p id="desc"></p></div>
+<div class="navrow"><button id="prev">← 上一步</button><small id="count"></small><button id="next" class="primary">下一步 →</button></div>
+</section>
+<p class="hint">绿色标出与前一步不同的值。CAR 是下一条要读的微指令地址，PC 是主存中的指令地址。可以使用键盘左右方向键。<a href="../evidence/load.csv">查看原始读数</a></p>
+<h2 id="board">02　上板先演示这三件事</h2>
+<ol><li>把 SW6 拨到数码管一侧。默认求和停机后显示 <code>000013bA</code>，后四位是 M[A4]。按一下 KEY4 会看到 <code>0b07FFFF</code>，依次是 PC、IR、ACC。</li>
+<li>演示 −6 × 5。只把 SW2 拨上，SW1 和 SW3 向下，按 KEY1 后松开，再按 KEY2。结果应为 <code>FFFFFFE2</code>，高字 MR 和低字 ACC 拼起来是 −30。</li>
+<li>演示上面的八步。SW1–SW3 全下，按 KEY1。SW4 向上，按 KEY3 两次走完前两条指令。把 SW4 拨下，再按 KEY3 八次。按 KEY4 可换页查看 CAR、MAR、MBR。</li></ol>
+<p>也可以双击工程目录的 <b>01_Demo.cmd</b>，输入 <kbd>T</kbd> 回车，自动读出这八步。输入 <kbd>V</kbd> 复测整套演示。脚本默认连接 COM4。断电后需先运行 <b>02_Program_SRAM.cmd</b>。</p>
+<div class="wrap"><table><tr><th>SW3 SW2 SW1</th><th>串口键</th><th>程序</th><th>默认停机显示</th></tr><tr><td>000</td><td>0</td><td>1 加到 100</td><td><code>000013bA</code></td></tr><tr><td>001</td><td>1</td><td>6 × 5</td><td><code>0000001E</code></td></tr><tr><td>010</td><td>2</td><td>−6 × 5</td><td><code>FFFFFFE2</code></td></tr><tr><td>011</td><td>3</td><td>−6 × (−5)</td><td><code>0000001E</code></td></tr><tr><td>100</td><td>4</td><td>−31 ÷ 5，商与余数</td><td><code>FFFAFFFF</code></td></tr><tr><td>101</td><td>5</td><td>逻辑与移位</td><td><code>00008002</code></td></tr><tr><td>110</td><td>6</td><td>分支判断</td><td><code>0000600d</code></td></tr><tr><td>111</td><td>7</td><td>混合运算</td><td><code>0000005A</code></td></tr></table></div>
+<h2 id="edit">03　上机换题只改主存</h2>
+<p>练习文件 <a href="../coe/practice.coe">practice.coe</a> 用十六进制表示 256 个字。前两行说明格式，后面每行 16 个字。第 1 行数据从地址 00 开始，第 11 行数据从 A0 开始。</p>
+<pre>00   02A0    LOAD  A0     ACC = 7
+01   03A1    ADD   A1     ACC = 7 + (−3)
+02   01A4    STORE A4     M[A4] = 4
+03   0700    HALT
+A0   0007
+A1   FFFD</pre>
+<p>把第二个字 <code>03A1</code> 改成 <code>04A1</code> 就是减法。先预测结果，再把副本拖到 <b>04_Practice.cmd</b> 上，查看 STORE 行和 CUSTOM_HALT 行。改动后应为 <code>000A</code>。改程序无需动 control.coe。<a href="../README.md">重建比特流步骤</a></p>
+<h2 id="read">04　源码从哪里开始读</h2>
+<ol><li><a href="../rtl/cpu16.v">cpu16.v</a> 负责连线。沿着 MBR → BR → ALU → ACC 读一遍，再看 <a href="../rtl/reg_mar.v">reg_mar.v</a> 如何在地址字段和 PC 之间选择。</li>
+<li><a href="../rtl/control_unit.v">control_unit.v</a> 只查微程序入口并更新 CAR。对照 <a href="../coe/control.lst">control.lst</a> 中的地址 00、01、02 和 10–14，逐行核对 C0 到 C10。</li>
+<li><a href="../rtl/alu16.v">alu16.v</a> 中看 signed 的两个输入、32 位积和逻辑移位。<a href="../rtl/div_step.v">div_step.v</a> 是独立的选做除法。</li>
+<li><a href="../rtl/board_top.v">board_top.v</a> 处理按键和显示。数码管扫描计数器、串口移位寄存器都在 CPU 外部，不参与指令计算。</li></ol>
+<h2 id="quiz">05　先自己回答，再点开核对</h2><details><summary>为什么微程序需要两块存储器？</summary><p>RAM 里放可以读写的机器指令和数据，MAR 给出地址。ROM 里放硬件执行步骤，CAR 给出地址。更换测试题只改 RAM 的 COE。</p></details><details><summary>02A2 是一条指令，为什么需要两次 C3？</summary><p>第一次从 02 取 02A2，第二次从 A2 取 0064。C3 的作用始终是 MBR ← M[MAR]，不同的是 MAR。</p></details><details><summary>上升沿时能不能同时把 ACC 放进 MBR 并写入主存？</summary><p>不能用新 MBR 值完成同沿写入。RAM 在该沿采样到的是旧 MBR。先用 C11，下一拍微操作再用 C12。</p></details><details><summary>为什么 LOAD 要清零再加，而不直接写 ACC？</summary><p>这样沿用指定的 C7、C8、C9 和现有 ALU 通路，避免额外增加一条 MBR 直通 ACC 的控制线。</p></details><details><summary>JMPGEZ 为什么让求和判断 101 次？</summary><p>从 100 到 0 共 101 个数。处理完 1 后计数值为 0，仍然非负，所以还会加一次 0，再减到 −1 才停。</p></details><details><summary>为什么只看 ACC 判断不了乘法？</summary><p>−32768 乘 −1 得 00008000。单看低字 8000 容易误认为是负数，必须拼上高字 MR。</p></details><details><summary>怎样证明用的是微程序控制器？</summary><p>查看 control_rom 的 COE 和 CBR 的实际位。case(ir) 只在 C1 选择入口，读数、清零、运算、写 RAM 都由接下来的 ROM 行控制。</p></details><details><summary>实板和仿真哪个信号能证明求和正确？</summary><p>仿真检查 ram_we 拉高时 mar=A4、mbr=13BA，最终实板从 A4 回读 13BA。ACC 是末次减一后的 FFFF。</p></details><details><summary>换一道题时最容易错在哪儿？</summary><p>给数据段留出地址，跳转的 X 填目标指令地址。程序最后放 0700。希望默认数码管显示计算结果，就在 HALT 前执行 01A4。</p></details></main><footer>CPU16 / HX7A75T　　 <a href="#step">回到单步读数</a></footer>
+<script>
+const records=[{"CAR": "00", "PC": "02", "IR": "01", "MAR": "02", "MBR": "0000", "BR": "0000", "ACC": "0000"}, {"CAR": "01", "PC": "02", "IR": "01", "MAR": "02", "MBR": "02A2", "BR": "0000", "ACC": "0000"}, {"CAR": "02", "PC": "02", "IR": "02", "MAR": "02", "MBR": "02A2", "BR": "0000", "ACC": "0000"}, {"CAR": "10", "PC": "02", "IR": "02", "MAR": "02", "MBR": "02A2", "BR": "0000", "ACC": "0000"}, {"CAR": "11", "PC": "03", "IR": "02", "MAR": "A2", "MBR": "02A2", "BR": "0000", "ACC": "0000"}, {"CAR": "12", "PC": "03", "IR": "02", "MAR": "A2", "MBR": "0064", "BR": "0000", "ACC": "0000"}, {"CAR": "13", "PC": "03", "IR": "02", "MAR": "A2", "MBR": "0064", "BR": "0064", "ACC": "0000"}, {"CAR": "14", "PC": "03", "IR": "02", "MAR": "A2", "MBR": "0064", "BR": "0064", "ACC": "0064"}, {"CAR": "00", "PC": "03", "IR": "02", "MAR": "03", "MBR": "0064", "BR": "0064", "ACC": "0064"}], steps=[["准备取指", "复位后执行前两条机器指令", "PC 和 MAR 都指向 02。RAM 的这个地址中放着 02A2。IR 仍为上一条 STORE 的操作码 01。"], ["读指令", "C3、C0　MBR ← M[MAR]", "02 是地址，02A2 是该地址里的内容。先取完整的 16 位指令，下一步才能拆字段。"], ["取操作码", "C4、C0　IR ← MBR[15:8]", "IR 只有 8 位，所以只送高字节 02。低字节 A2 仍保留在 MBR 中。"], ["选微程序", "C1　CAR ← LOAD 入口", "IR 的值是 02，因此控制器选择微地址 10。此处 10 是控制 ROM 的行号，跟主存的 10 地址无关。"], ["给出地址", "C5、C6、C0　MAR ← MBR[7:0]，PC ← PC + 1", "这两件事可以同时做。MAR 指向操作数 A2，PC 指向下一条指令 03。MBR 暂时仍保存 02A2。"], ["读操作数", "C3、C0　MBR ← M[MAR]", "同一根 C3 又用了一次。上一次从地址 02 读指令，这次从地址 A2 读出数据 0064，也就是十进制 100。"], ["准备加法", "C7、C8、C0　BR ← MBR，ACC ← 0", "BR 和 ACC 在同一个时钟沿写入。这里 ACC 原本就是零，清零信号仍然有效。"], ["写入结果", "C9、C0　ACC ← ACC + BR", "复用已有加法器，0 + 0064 = 0064。用同一条加法通路完成 LOAD，无需增加直通路径。"], ["准备下一条", "C10、C2　MAR ← PC，CAR ← 0", "MAR 回到 03，下一条是 01A3，也就是 STORE A3。它把刚得到的 100 写成循环计数值。"]];
+let i=0;
+const el=id=>document.getElementById(id);
+function show(k){
+ i=Math.max(0,Math.min(k,8));
+ el('steps').innerHTML=steps.map((s,j)=>'<button aria-pressed="'+(i===j)+'" class="'+(i===j?'active':'')+'" onclick="show('+j+')">'+(j?j:'起点')+'</button>').join('');
+ el('regs').innerHTML=Object.entries(records[i]).map(([key,val])=>'<div class="reg '+(i&&records[i-1][key]!==val?'moved':'')+'">'+key+'<span>'+val+'</span></div>').join('');
+ el('heading').textContent=steps[i][0];el('act').textContent=steps[i][1];el('desc').textContent=steps[i][2];
+ el('prev').disabled=i===0;el('next').disabled=i===8;
+ el('count').textContent='第 '+i+' / 8 步';
+}
+el('prev').onclick=()=>show(i-1);el('next').onclick=()=>show(i+1);
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(i-1);if(e.key==='ArrowRight')show(i+1)});
+show(0);
+</script></html>

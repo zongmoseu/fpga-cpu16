@@ -1,0 +1,7 @@
+MEMORY main_ram Single_Port_RAM 256 x 16
+MEMORY control_rom Single_Port_ROM 128 x 27
+Vivado Simulator 2019.2
+DEMO_PASS examples=8 opcodes=14 mask=00007ffe
+STRESS_PASS cases=2118 mul=681 div=668 div0=13 illegal=242 stalled_clocks=28238
+BOARD_PASS 8 digits, 4 keys, mode switch, UART tx/rx. RAW=c016544207423007000005fffa0000ffffffe1b4
+ALL_SIMULATIONS_PASS tb_demo tb_stress tb_board

@@ -1,0 +1,85 @@
+; Hex addresses and machine words. The first 12 words reproduce Table 2.
+@00
+LOAD A0
+STORE A4
+LOAD A2
+STORE A3
+loop: LOAD A4
+ADD A3
+STORE A4
+LOAD A3
+SUB A1
+STORE A3
+JMPGEZ loop
+HALT
+@10
+LOAD B0
+MPY B1
+HALT
+@20
+LOAD B2
+MPY B1
+HALT
+@30
+LOAD B2
+MPY B3
+HALT
+@40
+LOAD B4
+DIV B1
+HALT
+@50
+LOAD C0
+AND C1
+STORE D0
+OR C2
+STORE D1
+NOT C3
+STORE D2
+SHIFTR D2
+STORE D3
+SHIFTL D3
+STORE D4
+HALT
+@60
+LOAD B2
+JMPGEZ fail
+JMP jump_ok
+fail: LOAD CF
+HALT
+jump_ok: LOAD A0
+JMPGEZ zero_ok
+JMP fail
+zero_ok: LOAD B0
+JMPGEZ positive_ok
+JMP fail
+positive_ok: LOAD C4
+HALT
+@70
+; Combined ISA exercise. Each arithmetic output also passes through STORE.
+LOAD B0
+ADD B1
+SUB A1
+MPY B2
+STORE D5
+SHIFTL D5
+STORE D6
+SHIFTR D6
+AND C5
+OR C6
+DIV B1
+STORE D7
+NOT A0
+JMPGEZ fail
+JMP good
+HALT
+good: LOAD D7
+HALT
+@A0
+.word 0000 0001 0064 0000 0000
+@B0
+.word 0006 0005 FFFA FFFB FFE1
+@C0
+.word F0F0 0FF0 0005 7FFC 600D 00FF 0100
+@CF
+.word DEAD

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wave_config>
+   <wave_state>
+   </wave_state>
+   <db_ref_list>
+      <db_ref path="tb_demo.wdb" id="1">
+         <top_modules>
+            <top_module name="glbl" />
+            <top_module name="tb_demo" />
+         </top_modules>
+      </db_ref>
+   </db_ref_list>
+   <zoom_setting>
+   </zoom_setting>
+   <column_width_setting>
+   </column_width_setting>
+   <WVObjectSize size="22" />
+   <wave_markers>
+      <marker time="960000000" label="LOAD_A2_ACC_0064" />
+      <marker time="207500000000" label="SUM_A4_13BA" />
+      <marker time="208440000000" label="MPY_6_by_5" />
+      <marker time="209380000000" label="MPY_neg6_by_5" />
+      <marker time="210320000000" label="MPY_neg6_by_neg5" />
+      <marker time="211940000000" label="DIV_neg31_by_5" />
+      <marker time="215360000000" label="LOGIC" />
+      <marker time="217840000000" label="BRANCH" />
+      <marker time="223380000000" label="MIXED" />
+   </wave_markers>
+   <wvobject fp_name="/tb_demo/clk" type="logic">
+      <obj_property name="ElementShortName">clk</obj_property>
+      <obj_property name="ObjectShortName">clk</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/reset" type="logic">
+      <obj_property name="ElementShortName">reset</obj_property>
+      <obj_property name="ObjectShortName">reset</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/entry" type="array">
+      <obj_property name="ElementShortName">entry[7:0]</obj_property>
+      <obj_property name="ObjectShortName">entry[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/tick" type="logic">
+      <obj_property name="ElementShortName">tick</obj_property>
+      <obj_property name="ObjectShortName">tick</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/pc" type="array">
+      <obj_property name="ElementShortName">pc[7:0]</obj_property>
+      <obj_property name="ObjectShortName">pc[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/ir" type="array">
+      <obj_property name="ElementShortName">ir[7:0]</obj_property>
+      <obj_property name="ObjectShortName">ir[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/car" type="array">
+      <obj_property name="ElementShortName">car[6:0]</obj_property>
+      <obj_property name="ObjectShortName">car[6:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/ready" type="logic">
+      <obj_property name="ElementShortName">ready</obj_property>
+      <obj_property name="ObjectShortName">ready</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/cbr" type="array">
+      <obj_property name="ElementShortName">cbr[26:0]</obj_property>
+      <obj_property name="ObjectShortName">cbr[26:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/fire" type="logic">
+      <obj_property name="ElementShortName">fire</obj_property>
+      <obj_property name="ObjectShortName">fire</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/mar" type="array">
+      <obj_property name="ElementShortName">mar[7:0]</obj_property>
+      <obj_property name="ObjectShortName">mar[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/mbr" type="array">
+      <obj_property name="ElementShortName">mbr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">mbr[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/br" type="array">
+      <obj_property name="ElementShortName">br[15:0]</obj_property>
+      <obj_property name="ObjectShortName">br[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/acc" type="array">
+      <obj_property name="ElementShortName">acc[15:0]</obj_property>
+      <obj_property name="ObjectShortName">acc[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/mr" type="array">
+      <obj_property name="ElementShortName">mr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">mr[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/dr" type="array">
+      <obj_property name="ElementShortName">dr[15:0]</obj_property>
+      <obj_property name="ObjectShortName">dr[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/ram_we" type="logic">
+      <obj_property name="ElementShortName">ram_we</obj_property>
+      <obj_property name="ObjectShortName">ram_we</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/addr" type="array">
+      <obj_property name="ElementShortName">addr[7:0]</obj_property>
+      <obj_property name="ObjectShortName">addr[7:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/ram_q" type="array">
+      <obj_property name="ElementShortName">ram_q[15:0]</obj_property>
+      <obj_property name="ObjectShortName">ram_q[15:0]</obj_property>
+      <obj_property name="Radix">HEXRADIX</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/retired" type="logic">
+      <obj_property name="ElementShortName">retired</obj_property>
+      <obj_property name="ObjectShortName">retired</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/halted" type="logic">
+      <obj_property name="ElementShortName">halted</obj_property>
+      <obj_property name="ObjectShortName">halted</obj_property>
+   </wvobject>
+   <wvobject fp_name="/tb_demo/fault" type="logic">
+      <obj_property name="ElementShortName">fault</obj_property>
+      <obj_property name="ObjectShortName">fault</obj_property>
+   </wvobject>
+</wave_config>
+

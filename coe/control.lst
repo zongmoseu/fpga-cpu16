@@ -1,0 +1,129 @@
+CAR NAME     HEX      SIGNALS           MICRO-OPERATIONS
+00  FETCH    0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+01  FETCH    0000011  C4 C0             IR=MBR[15:8], CAR=CAR+1
+02  FETCH    0000002  C1                CAR=entry(IR)
+03  UNUSED   0800000  C23               FAULT
+04  UNUSED   0800000  C23               FAULT
+05  UNUSED   0800000  C23               FAULT
+06  UNUSED   0800000  C23               FAULT
+07  UNUSED   0800000  C23               FAULT
+08  STORE    0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+09  STORE    0000801  C11 C0            MBR=ACC, CAR=CAR+1
+0A  STORE    0001001  C12 C0            M[MAR]=MBR, CAR=CAR+1
+0B  STORE    0000404  C10 C2            MAR=PC, CAR=0
+0C  UNUSED   0800000  C23               FAULT
+0D  UNUSED   0800000  C23               FAULT
+0E  UNUSED   0800000  C23               FAULT
+0F  UNUSED   0800000  C23               FAULT
+10  LOAD     0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+11  LOAD     0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+12  LOAD     0000181  C7 C8 C0          BR=MBR, ACC=0, CAR=CAR+1
+13  LOAD     0000201  C9 C0             ACC=ACC+BR, CAR=CAR+1
+14  LOAD     0000404  C10 C2            MAR=PC, CAR=0
+15  UNUSED   0800000  C23               FAULT
+16  UNUSED   0800000  C23               FAULT
+17  UNUSED   0800000  C23               FAULT
+18  ADD      0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+19  ADD      0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+1A  ADD      0000081  C7 C0             BR=MBR, CAR=CAR+1
+1B  ADD      0000201  C9 C0             ACC=ACC+BR, CAR=CAR+1
+1C  ADD      0000404  C10 C2            MAR=PC, CAR=0
+1D  UNUSED   0800000  C23               FAULT
+1E  UNUSED   0800000  C23               FAULT
+1F  UNUSED   0800000  C23               FAULT
+20  SUB      0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+21  SUB      0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+22  SUB      0000081  C7 C0             BR=MBR, CAR=CAR+1
+23  SUB      0002001  C13 C0            ACC=ACC-BR, CAR=CAR+1
+24  SUB      0000404  C10 C2            MAR=PC, CAR=0
+25  UNUSED   0800000  C23               FAULT
+26  UNUSED   0800000  C23               FAULT
+27  UNUSED   0800000  C23               FAULT
+28  JMPGEZ   0008001  C15 C0            PC=(ACC>=0)?MBR.lo:PC+1, CAR=CAR+1
+29  JMPGEZ   0000404  C10 C2            MAR=PC, CAR=0
+2A  UNUSED   0800000  C23               FAULT
+2B  UNUSED   0800000  C23               FAULT
+2C  JMP      0004001  C14 C0            PC=MBR.lo, CAR=CAR+1
+2D  JMP      0000404  C10 C2            MAR=PC, CAR=0
+2E  UNUSED   0800000  C23               FAULT
+2F  UNUSED   0800000  C23               FAULT
+30  HALT     0400000  C22               HALT
+31  UNUSED   0800000  C23               FAULT
+32  UNUSED   0800000  C23               FAULT
+33  UNUSED   0800000  C23               FAULT
+34  UNUSED   0800000  C23               FAULT
+35  UNUSED   0800000  C23               FAULT
+36  UNUSED   0800000  C23               FAULT
+37  UNUSED   0800000  C23               FAULT
+38  MPY      0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+39  MPY      0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+3A  MPY      0000081  C7 C0             BR=MBR, CAR=CAR+1
+3B  MPY      0010001  C16 C0            MR:ACC=signed(ACC)*signed(BR), CAR=CAR+1
+3C  MPY      0000404  C10 C2            MAR=PC, CAR=0
+3D  UNUSED   0800000  C23               FAULT
+3E  UNUSED   0800000  C23               FAULT
+3F  UNUSED   0800000  C23               FAULT
+40  DIV      0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+41  DIV      0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+42  DIV      0000081  C7 C0             BR=MBR, CAR=CAR+1
+43  DIV      1000801  C11 C24 C0        MBR=ACC, DIV init, CAR=CAR+1
+44  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+45  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+46  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+47  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+48  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+49  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+4A  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+4B  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+4C  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+4D  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+4E  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+4F  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+50  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+51  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+52  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+53  DIV      2000001  C25 C0            DIV one bit, CAR=CAR+1
+54  DIV      4000001  C26 C0            DIV signs, CAR=CAR+1
+55  DIV      0000404  C10 C2            MAR=PC, CAR=0
+56  UNUSED   0800000  C23               FAULT
+57  UNUSED   0800000  C23               FAULT
+58  AND      0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+59  AND      0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+5A  AND      0000081  C7 C0             BR=MBR, CAR=CAR+1
+5B  AND      0020001  C17 C0            ACC=ACC&BR, CAR=CAR+1
+5C  AND      0000404  C10 C2            MAR=PC, CAR=0
+5D  UNUSED   0800000  C23               FAULT
+5E  UNUSED   0800000  C23               FAULT
+5F  UNUSED   0800000  C23               FAULT
+60  OR       0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+61  OR       0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+62  OR       0000081  C7 C0             BR=MBR, CAR=CAR+1
+63  OR       0040001  C18 C0            ACC=ACC|BR, CAR=CAR+1
+64  OR       0000404  C10 C2            MAR=PC, CAR=0
+65  UNUSED   0800000  C23               FAULT
+66  UNUSED   0800000  C23               FAULT
+67  UNUSED   0800000  C23               FAULT
+68  NOT      0000061  C5 C6 C0          MAR=MBR[7:0], PC=PC+1, CAR=CAR+1
+69  NOT      0000009  C3 C0             MBR=M[MAR], CAR=CAR+1
+6A  NOT      0000181  C7 C8 C0          BR=MBR, ACC=0, CAR=CAR+1
+6B  NOT      0000201  C9 C0             ACC=ACC+BR, CAR=CAR+1
+6C  NOT      0080001  C19 C0            ACC=~ACC, CAR=CAR+1
+6D  NOT      0000404  C10 C2            MAR=PC, CAR=0
+6E  UNUSED   0800000  C23               FAULT
+6F  UNUSED   0800000  C23               FAULT
+70  SHIFTR   0100041  C6 C20 C0         PC=PC+1, ACC=ACC>>1, CAR=CAR+1
+71  SHIFTR   0000404  C10 C2            MAR=PC, CAR=0
+72  UNUSED   0800000  C23               FAULT
+73  UNUSED   0800000  C23               FAULT
+74  UNUSED   0800000  C23               FAULT
+75  UNUSED   0800000  C23               FAULT
+76  UNUSED   0800000  C23               FAULT
+77  UNUSED   0800000  C23               FAULT
+78  SHIFTL   0200041  C6 C21 C0         PC=PC+1, ACC=ACC<<1, CAR=CAR+1
+79  SHIFTL   0000404  C10 C2            MAR=PC, CAR=0
+7A  UNUSED   0800000  C23               FAULT
+7B  UNUSED   0800000  C23               FAULT
+7C  UNUSED   0800000  C23               FAULT
+7D  UNUSED   0800000  C23               FAULT
+7E  UNUSED   0800000  C23               FAULT
+7F  TRAP     0800000  C23               FAULT
