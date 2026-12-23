@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// é™¤æ³•ä½™æ•°å¯„å­˜å™¨ï¼Œä»…é€‰åš DIV æ—¶æ›´æ–°ã€‚
+// ³ı·¨ÓàÊı¼Ä´æÆ÷£¬½öÑ¡×ö DIV Ê±¸üĞÂ¡£
 module reg_dr(
     input clk, reset,
     input [15:0] remainder, input div_write,

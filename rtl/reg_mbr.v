@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// æ•°æ®ç¼“å†²å¯„å­˜å™¨ã€‚å–æŒ‡ã€è¯»æ“ä½œæ•°åŠ STORE éƒ½ç»è¿‡è¿™é‡Œã€‚
+// Êı¾İ»º³å¼Ä´æÆ÷¡£È¡Ö¸¡¢¶Á²Ù×÷Êı¼° STORE ¶¼¾­¹ıÕâÀï¡£
 module reg_mbr(
     input clk, reset,
     input [15:0] ram_q, acc, input C3, C11,

@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// æš‚å­˜ç¬¬äºŒä¸ªæ“ä½œæ•°ï¼Œä¾› ALU è¿ç®—ã€‚
+// Ôİ´æµÚ¶ş¸ö²Ù×÷Êı£¬¹© ALU ÔËËã¡£
 module reg_br(
     input clk, reset,
     input [15:0] mbr, input C7,

@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// ç´¯åŠ å™¨ã€‚LOAD å…ˆç”¨ C8 æ¸…é›¶ï¼Œå†ç”¨ C9 åŠ  BRã€‚
+// ÀÛ¼ÓÆ÷¡£LOAD ÏÈÓÃ C8 ÇåÁã£¬ÔÙÓÃ C9 ¼Ó BR¡£
 module reg_acc(
     input clk, reset,
     input [15:0] result, div_result, input C8, alu_write, div_write,

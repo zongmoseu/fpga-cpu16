@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// æŒ‡ä»¤å¯„å­˜å™¨ã€‚åªå– MBR é«˜å…«ä½ï¼Œä¹‹å MBR å¯ä»¥æ”¹å­˜æ“ä½œæ•°ã€‚
+// Ö¸Áî¼Ä´æÆ÷¡£Ö»È¡ MBR ¸ß°ËÎ»£¬Ö®ºó MBR ¿ÉÒÔ¸Ä´æ²Ù×÷Êı¡£
 module reg_ir(
     input clk, reset,
     input [15:0] mbr, input C4,

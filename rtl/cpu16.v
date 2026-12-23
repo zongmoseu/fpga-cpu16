@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 
-// è¯»è¿™ä¸€ä¸ªæ–‡ä»¶å³å¯çœ‹æ¸…å¯„å­˜å™¨ä¹‹é—´çš„è¿æ¥ã€‚æ¯ä¸ªå¯„å­˜å™¨ç‹¬ç«‹ä¾‹åŒ–ã€‚
-// ä¸»å­˜æ¥å£æ˜¯åœ°å€ marã€å†™æ•°æ® mbrã€å†™ä½¿èƒ½ ram_we å’Œè¯»æ•°æ® ram_qã€‚
-// å…¶ä½™è¾“å‡ºä¾›è§‚å¯Ÿï¼Œä¸èƒ½é€šè¿‡è§‚å¯Ÿå£ä¿®æ”¹ CPU å†…éƒ¨å¯„å­˜å™¨ã€‚
+// ¶ÁÕâÒ»¸öÎÄ¼ş¼´¿É¿´Çå¼Ä´æÆ÷Ö®¼äµÄÁ¬½Ó¡£Ã¿¸ö¼Ä´æÆ÷¶ÀÁ¢Àı»¯¡£
+// Ö÷´æ½Ó¿ÚÊÇµØÖ· mar¡¢Ğ´Êı¾İ mbr¡¢Ğ´Ê¹ÄÜ ram_we ºÍ¶ÁÊı¾İ ram_q¡£
+// ÆäÓàÊä³ö¹©¹Û²ì£¬²»ÄÜÍ¨¹ı¹Û²ì¿ÚĞŞ¸Ä CPU ÄÚ²¿¼Ä´æÆ÷¡£
 module cpu16(
     input clk, reset, tick, input [7:0] entry,
     input [15:0] ram_q, output ram_we,
@@ -14,7 +14,7 @@ module cpu16(
         .zero_br(br==0), .car(car), .cbr(cbr), .ready(ready),
         .fire(fire), .retired(retired), .halted(halted), .fault(fault));
 
-    // C[n] å°±æ˜¯è¯¾ä»¶ä¸­çš„ Cnã€‚ä»…åœ¨è¿™æ¡å¾®æŒ‡ä»¤çœŸæ­£æ‰§è¡Œæ—¶æ‰æœ‰æ•ˆã€‚
+    // C[n] ¾ÍÊÇ¿Î¼şÖĞµÄ Cn¡£½öÔÚÕâÌõÎ¢Ö¸ÁîÕæÕıÖ´ĞĞÊ±²ÅÓĞĞ§¡£
     wire [26:0] C = fire ? cbr : 27'd0;
     assign ram_we = C[12];
     reg_pc  u_pc (.clk(clk), .reset(reset), .entry(entry), .x(mbr[7:0]),
@@ -33,7 +33,7 @@ module cpu16(
               .result(result), .high(high));
     reg_mr u_mr(.clk(clk), .reset(reset), .high(high), .C16(C[16]), .mr(mr));
 
-    // é€‰åšé™¤æ³•ä¸åŸºæœ¬ ALU åˆ†å¼€ã€‚C24 åˆ° C26 åªå‡ºç°åœ¨ DIV å¾®ç¨‹åºã€‚
+    // Ñ¡×ö³ı·¨Óë»ù±¾ ALU ·Ö¿ª¡£C24 µ½ C26 Ö»³öÏÖÔÚ DIV Î¢³ÌĞò¡£
     wire [15:0] div_result, remainder;
     wire div_write = C[24] || C[25] || C[26];
     div_step div(.acc(acc), .br(br), .dr(dr), .mbr(mbr),

@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 
-// å¾®ç¨‹åºæ§åˆ¶å™¨ã€‚case åªè´Ÿè´£æ‰¾é¦–åœ°å€ï¼Œå„æ‹åšä»€ä¹ˆå®Œå…¨ç”± control.coe å†³å®šã€‚
-// CAR ç›´æ¥æ¥åŒæ­¥ ROM åœ°å€å£ï¼ŒROM è‡ªå¸¦çš„ä¸€æ‹è¾“å‡ºä½œä¸º CBRã€‚
-// ready=0 ç­‰å¾…è¯» ROMï¼Œready=1 æ—¶å…è®¸æ‰§è¡Œã€‚æš‚åœæ—¶ CAR ä¸å˜ã€‚
+// Î¢³ÌĞò¿ØÖÆÆ÷¡£case Ö»¸ºÔğÕÒÊ×µØÖ·£¬¸÷ÅÄ×öÊ²Ã´ÍêÈ«ÓÉ control.coe ¾ö¶¨¡£
+// CAR Ö±½Ó½ÓÍ¬²½ ROM µØÖ·¿Ú£¬ROM ×Ô´øµÄÒ»ÅÄÊä³ö×÷Îª CBR¡£
+// ready=0 µÈ´ı¶Á ROM£¬ready=1 Ê±ÔÊĞíÖ´ĞĞ¡£ÔİÍ£Ê± CAR ²»±ä¡£
 module control_unit(
     input clk, reset, tick,
     input [7:0] ir,
@@ -44,9 +44,9 @@ module control_unit(
             car <= 0;
             ready <= 0;
         end else if (fire) begin
-            if (cbr[0]) car <= car + 1'b1;     // C0 é¡ºåº
-            if (cbr[1]) car <= start_addr;     // C1 åˆ†æ´¾
-            if (cbr[2]) car <= 0;              // C2 è¿”å›å–æŒ‡
+            if (cbr[0]) car <= car + 1'b1;     // C0 Ë³Ğò
+            if (cbr[1]) car <= start_addr;     // C1 ·ÖÅÉ
+            if (cbr[2]) car <= 0;              // C2 ·µ»ØÈ¡Ö¸
             ready <= 0;
         end else begin
             ready <= 1;

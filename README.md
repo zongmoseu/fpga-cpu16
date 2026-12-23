@@ -11,6 +11,7 @@ git clone https://github.com/zongmoseu/fpga-cpu16.git CPU16
 cd CPU16
 ```
 
+- **中文注释**　为兼容简体中文 Windows 上的 Vivado 2019.2，`rtl/*.v` 使用 GBK（CP936）。其他编辑器如有乱码，请选择“以编码重新打开”并选 GBK。README 和离线讲解使用 UTF-8。
 - **看代码**　从 [CPU 连线](rtl/cpu16.v)、[控制器](rtl/control_unit.v) 和 [微程序对照表](coe/control.lst) 开始。下载后打开 [离线讲解](docs/CPU16.html) 可逐步观察 LOAD A2。
 - **只做仿真**　使用 Vivado 2019.2 打开 [project/cpu16.xpr](project/cpu16.xpr)，选择 Run Behavioral Simulation。无需连接开发板。求和结果应为 M[A4] = 13BA，即十进制 5050。
 - **使用实板**　确认板型、引脚和时钟匹配，安装 Vivado 硬件驱动，在设备管理器查看实际串口号。例如 COM5 用 `./02_Program_SRAM.cmd -Port COM5` 下载并复测，再用 `./01_Demo.cmd -Port COM5` 打开菜单。下载会替换当前 FPGA 配置，断电失效。

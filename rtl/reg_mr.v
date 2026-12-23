@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// ä¹˜ç§¯çš„é«˜åå…­ä½ï¼Œä»… MPY æ—¶å†™å…¥ã€‚
+// ³Ë»ıµÄ¸ßÊ®ÁùÎ»£¬½ö MPY Ê±Ğ´Èë¡£
 module reg_mr(
     input clk, reset,
     input [15:0] high, input C16,

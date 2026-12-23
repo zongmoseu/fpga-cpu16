@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-// ç¨‹åºè®¡æ•°å™¨ã€‚è·³è½¬æ—¶ï¼ŒX æ˜¯æŒ‡ä»¤çš„ä½å…«ä½ï¼Œä¸å†è¯»ä¸€æ¬¡ RAMã€‚
+// ³ÌĞò¼ÆÊıÆ÷¡£Ìø×ªÊ±£¬X ÊÇÖ¸ÁîµÄµÍ°ËÎ»£¬²»ÔÙ¶ÁÒ»´Î RAM¡£
 module reg_pc(
     input clk, reset,
     input [7:0] entry, x, input negative, C6, C14, C15,
